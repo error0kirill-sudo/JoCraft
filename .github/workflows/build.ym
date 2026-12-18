@@ -1,0 +1,16 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q JoCraft-1.16.5-fabric.zip
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v3
+        with: { gradle-version: 7.3.3 }
+      - run: gradle build
+        working-directory: JoCraft
+      - uses: actions/upload-artifact@v4
+        with: { name: jocraft, path: JoCraft/build/libs/*.jar }
